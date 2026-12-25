@@ -1,0 +1,11 @@
+"""Compare predicted and measured RSRP. Error = measured - predicted."""
+import csv, statistics, sys
+
+path = sys.argv[1] if len(sys.argv) > 1 else "data/sample_drive_test.csv"
+with open(path, newline="") as f:
+    err = [float(r["measured_rsrp_dbm"]) - float(r["predicted_rsrp_dbm"]) for r in csv.DictReader(f)]
+
+mean = statistics.mean(err)
+std = statistics.stdev(err)
+rmse = (sum(e * e for e in err) / len(err)) ** 0.5
+print(f"Points: {len(err)}  Mean error: {mean:.2f} dB  Std dev: {std:.2f} dB  RMSE: {rmse:.2f} dB")
